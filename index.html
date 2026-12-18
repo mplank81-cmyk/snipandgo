@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snip&amp;Go — Free macOS Screenshot, Annotation &amp; AI Handoff App</title>
+<meta name="description" content="Snip&amp;Go is a free, native macOS screenshot app: curved arrows, 5,000+ built-in icons, auto-redaction, scrolling capture, screen recording and 1-click handoff to Claude or ChatGPT. 100% local, no account, zero tracking.">
+<link rel="canonical" href="https://mplank81-cmyk.github.io/snipandgo/">
+<meta name="theme-color" content="#0a0b0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snip&amp;Go by Holorized">
+<meta property="og:title" content="Snip&amp;Go — Free macOS Screenshot, Annotation &amp; AI Handoff App">
+<meta property="og:description" content="Free native macOS screenshot &amp; annotation app: curved arrows, 5,000+ icons, auto-redaction and 1-click handoff to Claude or ChatGPT. 100% local, zero tracking.">
+<meta property="og:url" content="https://mplank81-cmyk.github.io/snipandgo/">
+<meta property="og:image" content="https://mplank81-cmyk.github.io/snipandgo/assets/appstore_02-annotate.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="Snip&amp;Go annotation editor with curved arrows, sticky notes and icons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Holorized">
+<meta name="twitter:title" content="Snip&amp;Go — Free macOS Screenshot, Annotation &amp; AI Handoff App">
+<meta name="twitter:description" content="Free native macOS screenshot &amp; annotation app: curved arrows, 5,000+ icons, auto-redaction and 1-click handoff to Claude or ChatGPT.">
+<meta name="twitter:image" content="https://mplank81-cmyk.github.io/snipandgo/assets/appstore_02-annotate.jpg">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Snip&Go","operatingSystem":"macOS 14.0 or later","applicationCategory":"UtilitiesApplication","softwareVersion":"3.40.1","url":"https://mplank81-cmyk.github.io/snipandgo/","downloadUrl":"https://apps.apple.com/app/id6832381210","image":"https://mplank81-cmyk.github.io/snipandgo/assets/icon.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Holorized","url":"https://x.com/Holorized"}}
+</script>
+<style>
+:root{
+  --bg:#0a0b0f; --bg2:#0f1117; --card:rgba(255,255,255,.035); --card-h:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#f4f6fb; --muted:#a3abbd; --dim:#6f7789;
+  --mint:#6fe3cf; --mint2:#3fc9b4; --blue:#4f8cff; --violet:#8b7cf6;
+  --radius:18px; --maxw:1160px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(900px 500px at 15% -10%, rgba(111,227,207,.13), transparent 60%),
+  radial-gradient(800px 500px at 90% 0%, rgba(79,140,255,.14), transparent 60%),
+  radial-gradient(700px 600px at 50% 60%, rgba(139,124,246,.06), transparent 70%);}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);background:rgba(10,11,15,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand .amp{color:var(--mint)}
+.nav-links{display:flex;gap:28px;color:var(--muted);font-size:15px}
+.nav-links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;font-weight:600;font-size:15px;padding:10px 18px;transition:transform .15s ease, box-shadow .2s ease, background .2s ease;white-space:nowrap}
+.btn-primary{background:linear-gradient(180deg,#7fe9d6,#4fd0ba);color:#05201b;box-shadow:0 8px 28px rgba(79,208,186,.28), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 34px rgba(79,208,186,.4), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-ghost{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.btn-lg{padding:15px 26px;font-size:17px;border-radius:14px}
+.apple{width:18px;height:18px;flex:none}
+
+/* Hero */
+.hero{padding:84px 0 40px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--muted);font-size:13.5px;margin-bottom:26px}
+.eyebrow b{color:var(--mint);font-weight:600}
+h1{font-size:clamp(38px,6.2vw,72px);line-height:1.04;letter-spacing:-.035em;margin:0 auto 22px;max-width:900px;font-weight:700}
+.grad{background:linear-gradient(90deg,#8ff0dd 0%,#6cc6ff 55%,#a99bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(17px,1.6vw,21px);color:var(--muted);max-width:760px;margin:0 auto 34px}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-note{color:var(--dim);font-size:13.5px;margin-top:14px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0 0;padding:0;list-style:none}
+.pills li{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:#d6dbe6}
+.pills li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+
+/* mac window */
+.stage{margin:56px auto 0;max-width:1040px;position:relative}
+.stage::before{content:"";position:absolute;inset:-40px -60px;z-index:-1;background:radial-gradient(closest-side, rgba(79,140,255,.22), transparent 75%);filter:blur(10px)}
+.macwin{border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:#15171d;box-shadow:0 40px 100px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.03)}
+.macbar{display:flex;align-items:center;height:38px;padding:0 14px;background:linear-gradient(180deg,#22252d,#1a1c23);border-bottom:1px solid rgba(0,0,0,.4);position:relative}
+.dots{display:flex;gap:8px}
+.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.macbar span{position:absolute;left:0;right:0;text-align:center;color:#8b93a5;font-size:13px;pointer-events:none}
+.macwin video{width:100%;aspect-ratio:1920/1200;background:#0a0b0f}
+
+/* Sections */
+section{padding:96px 0}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
+.kicker{color:var(--mint);font-weight:600;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px;font-weight:700}
+.sec-head p{color:var(--muted);font-size:18px;margin:0}
+
+/* Tabs gallery */
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .18s ease}
+.tab:hover{color:var(--text);background:var(--card-h)}
+.tab[aria-selected="true"]{color:#05201b;background:linear-gradient(180deg,#7fe9d6,#4fd0ba);border-color:transparent;font-weight:600}
+.panel{display:none;grid-template-columns:1.55fr 1fr;gap:28px;align-items:center;padding:22px;border-radius:24px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.panel.active{display:grid;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);cursor:zoom-in;background:#111}
+.shot img{width:100%;transition:transform .4s ease}
+.shot:hover img{transform:scale(1.015)}
+.shot .zoom{position:absolute;right:12px;bottom:12px;background:rgba(10,11,15,.75);border:1px solid var(--line2);border-radius:8px;padding:5px 10px;font-size:12.5px;color:#dfe4ee;backdrop-filter:blur(6px)}
+.panel-copy{padding:8px 14px 8px 4px}
+.panel-copy h3{font-size:28px;letter-spacing:-.02em;margin:0 0 12px;line-height:1.15}
+.panel-copy p{color:var(--muted);margin:0 0 18px;font-size:16.5px}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checks li{position:relative;padding-left:30px;color:#dde2ec;font-size:15.5px}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:rgba(111,227,207,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%236fe3cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+
+/* USP cards */
+.usps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.usp{padding:26px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);transition:background .2s, transform .2s}
+.usp:hover{background:var(--card-h);transform:translateY(-2px)}
+.usp .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(111,227,207,.18),rgba(79,140,255,.18));border:1px solid var(--line2);margin-bottom:16px;font-size:20px}
+.usp h3{margin:0 0 8px;font-size:18.5px;letter-spacing:-.01em}
+.usp p{margin:0;color:var(--muted);font-size:15px}
+
+/* Compare */
+.table-wrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:720px;font-size:15.5px}
+th,td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;color:#e3e7f0;font-weight:500}
+thead th{font-size:15px;color:var(--muted);font-weight:600;background:rgba(255,255,255,.02)}
+thead th.hl{color:var(--text)}
+.hl{background:rgba(111,227,207,.06)}
+thead th.hl{background:rgba(111,227,207,.1)}
+tbody tr:last-child td{border-bottom:none}
+.yes{color:var(--mint);font-weight:600}
+.no{color:#7b8395}
+.part{color:#e6c27a}
+.cmp-note{color:var(--dim);font-size:13px;text-align:center;margin:16px auto 0;max-width:760px}
+
+/* FAQ */
+.faq{max-width:800px;margin:0 auto;display:grid;gap:12px}
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 22px;transition:background .2s}
+details[open]{background:var(--card-h)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--mint);font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--muted)}
+details a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+
+/* Bottom CTA */
+.bottom{padding:40px 0 96px}
+.banner{position:relative;overflow:hidden;border-radius:28px;padding:64px 32px;text-align:center;border:1px solid var(--line2);background:linear-gradient(135deg,rgba(111,227,207,.12),rgba(79,140,255,.12) 50%,rgba(139,124,246,.12)), #0e1016}
+.banner img{width:76px;height:76px;border-radius:18px;margin:0 auto 22px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.banner h2{margin-bottom:12px}
+.banner p{color:var(--muted);font-size:18px;margin:0 0 28px}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14.5px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot .brand{font-size:16px}
+.foot .brand img{width:28px;height:28px}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a:hover{color:var(--text)}
+.foot small{display:block;width:100%;color:var(--dim);margin-top:6px}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,6,9,.92);display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out;backdrop-filter:blur(8px)}
+.lb.open{display:flex}
+.lb img{max-width:min(1600px,96vw);max-height:92vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.lb button{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.08);border:1px solid var(--line2);color:#fff;width:42px;height:42px;border-radius:50%;font-size:22px;cursor:pointer}
+
+@media (max-width:900px){
+  .panel{grid-template-columns:1fr}
+  .panel-copy{padding:4px 4px 8px}
+  .usps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .nav-links{display:none}
+  .hero{padding-top:56px}
+  section{padding:68px 0}
+  .usps{grid-template-columns:1fr}
+  .macbar span{display:none}
+  .stage{margin-top:40px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Snip&amp;Go home"><img src="assets/icon.png" alt="" width="34" height="34">Snip<span class="amp">&amp;</span>Go</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="https://apps.apple.com/app/id6832381210" target="_blank" rel="noopener">Download Free</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><b>Free on the Mac App Store</b> · Native macOS app by Holorized</div>
+      <h1>Screenshots on Mac, <span class="grad">without the $35 price tag.</span></h1>
+      <p class="sub">Capture, annotate and share in one smooth workflow. Curved arrows, 5,000+ built-in icons, smart auto-redaction and 1-click handoff to Claude or ChatGPT — all 100% local on your Mac.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="https://apps.apple.com/app/id6832381210" target="_blank" rel="noopener">
+          <svg class="apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.73c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.13zM13.8 5.1c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 1.99-1.09 3.17 1.15.09 2.32-.58 3.04-1.44z"/></svg>
+          Download Free on the Mac App Store
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#features">See features</a>
+      </div>
+      <div class="cta-note">No subscription · No account required · v3.40.1</div>
+      <ul class="pills" aria-label="Highlights">
+        <li>100% Free</li><li>macOS 14+</li><li>100% Local</li><li>Zero Tracking</li>
+      </ul>
+
+      <div class="stage">
+        <div class="macwin">
+          <div class="macbar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span>Snip&amp;Go — Annotate</span></div>
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/appstore_02-annotate.jpg" aria-label="Snip&amp;Go annotation demo: curved arrows, sticky notes and icons">
+            <source src="assets/snipgo-annotate-promo.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Features</p>
+        <h2>Capture. Annotate. Explain. Share.</h2>
+        <p>Everything you need to turn a screenshot into a clear message — right from your menu bar.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Feature gallery">
+        <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Capture</button>
+        <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Annotate</button>
+        <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Privacy</button>
+        <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Sign &amp; Share</button>
+        <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">AI &amp; History</button>
+      </div>
+
+      <div class="panel active" role="tabpanel" id="p1" aria-labelledby="t1">
+        <div class="shot" data-full="assets/appstore_01-capture.jpg"><img src="assets/appstore_01-capture.jpg" width="1600" height="1000" loading="lazy" alt="Snip&amp;Go capture: region, window, scrolling screenshot and video with audio"><span class="zoom">Click to zoom</span></div>
+        <div class="panel-copy">
+          <p class="kicker">Capture</p>
+          <h3>Any area. In seconds.</h3>
+          <p>Grab exactly what you need with a single shortcut, then keep going without switching tools.</p>
+          <ul class="checks">
+            <li>Area, window or full screen</li>
+            <li>Scrolling screenshots, stitched into one image</li>
+            <li>Screen video recording with microphone audio</li>
+            <li>Trim the start and end, or cut out any section</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <div class="shot" data-full="assets/appstore_02-annotate.jpg"><img src="assets/appstore_02-annotate.jpg" width="1600" height="1000" loading="lazy" alt="Snip&amp;Go annotation editor with curved arrow, sticky note and icon library"><span class="zoom">Click to zoom</span></div>
+        <div class="panel-copy">
+          <p class="kicker">Annotate</p>
+          <h3>Annotate precisely. Explain clearly.</h3>
+          <p>Fancy annotation tools right after capture, so your point lands on the first read.</p>
+          <ul class="checks">
+            <li>Arrows with adjustable curve and arrowheads</li>
+            <li>Shape recognition turns freehand strokes into clean shapes</li>
+            <li>Text, sticky notes, highlighter and pen</li>
+            <li>5,000+ built-in icons, with favorites one click away</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <div class="shot" data-full="assets/appstore_03-privacy.jpg"><img src="assets/appstore_03-privacy.jpg" width="1600" height="1000" loading="lazy" alt="Snip&amp;Go Data Security: sensitive data redacted automatically, processed locally on your Mac"><span class="zoom">Click to zoom</span></div>
+        <div class="panel-copy">
+          <p class="kicker">Privacy</p>
+          <h3>Confidential stays confidential.</h3>
+          <p>Share screenshots without leaking what shouldn't be shared.</p>
+          <ul class="checks">
+            <li>Data Security detects and redacts sensitive information automatically</li>
+            <li>Blur or pixelate any area</li>
+            <li>Everything is processed locally on your Mac</li>
+            <li>No account, no tracking, no data collection</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <div class="shot" data-full="assets/appstore_04-share.jpg"><img src="assets/appstore_04-share.jpg" width="1600" height="1000" loading="lazy" alt="Snip&amp;Go sign and share: saved signature, PDF export, copy and share"><span class="zoom">Click to zoom</span></div>
+        <div class="panel-copy">
+          <p class="kicker">Sign &amp; Share</p>
+          <h3>Signed. Exported. Shared.</h3>
+          <p>Finish the job without opening another app.</p>
+          <ul class="checks">
+            <li>Place your saved signature in any color</li>
+            <li>Export as PDF or image (PNG/JPG) in one step</li>
+            <li>Copy to the clipboard or share via Mail, Messages and AirDrop</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+        <div class="shot" data-full="assets/appstore_05-ai-history.jpg"><img src="assets/appstore_05-ai-history.jpg" width="1600" height="1000" loading="lazy" alt="Snip&amp;Go AI handoff to Claude and session history of recent snips"><span class="zoom">Click to zoom</span></div>
+        <div class="panel-copy">
+          <p class="kicker">AI &amp; History</p>
+          <h3>From image to insight.</h3>
+          <p>Hand a screenshot to your AI assistant in one click — no saving to the Desktop, no drag-and-drop.</p>
+          <ul class="checks">
+            <li>Send image and prompt straight to Claude or ChatGPT</li>
+            <li>Every snip of your session stays at hand in the menu bar</li>
+            <li>Combine several snips into one image</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="usps">
+        <div class="usp"><div class="ic" aria-hidden="true">🎯</div><h3>5,000+ built-in icons</h3><p>Curved arrows, smart shapes, sticky notes and a huge icon library — ready the moment you capture.</p></div>
+        <div class="usp"><div class="ic" aria-hidden="true">✨</div><h3>1-click AI handoff</h3><p>Send screenshots directly to Claude or ChatGPT. No Desktop clutter, no drag-and-drop.</p></div>
+        <div class="usp"><div class="ic" aria-hidden="true">🔒</div><h3>100% local privacy</h3><p>Smart blur and auto-redaction. Zero cloud uploads, zero accounts, zero tracking.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Compare</p>
+        <h2>Why Snip&amp;Go?</h2>
+        <p>Pro-level annotation and AI handoff, without paying for a premium screenshot suite.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Feature</th><th scope="col" class="hl">Snip&amp;Go</th><th scope="col">macOS built-in (Screenshot &amp; Preview)</th><th scope="col">Paid screenshot suites (e.g. CleanShot X, $35+)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Price</td><td class="hl yes">Free</td><td class="yes">Free (included with macOS)</td><td>Paid ($35+)</td></tr>
+            <tr><td>Curved arrows &amp; 5,000+ built-in icons</td><td class="hl yes">✓ Yes</td><td class="no">— Basic Markup only</td><td>Varies by app</td></tr>
+            <tr><td>1-click Claude / ChatGPT handoff</td><td class="hl yes">✓ Yes</td><td class="no">— No</td><td>Varies by app</td></tr>
+            <tr><td>Auto-redaction of sensitive data</td><td class="hl yes">✓ Yes</td><td class="no">— No</td><td>Varies by app</td></tr>
+            <tr><td>Scrolling capture &amp; video trim</td><td class="hl yes">✓ Yes</td><td class="part">Partial — video trim only, no scrolling capture</td><td>Varies by app</td></tr>
+            <tr><td>100% local / no account</td><td class="hl yes">✓ Yes</td><td class="yes">✓ Yes</td><td>Varies by app</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">Paid suites differ in features and pricing; check each vendor's current offering. CleanShot X is a trademark of its respective owner. Snip&amp;Go is not affiliated with CleanShot X, Anthropic or OpenAI.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">FAQ</p>
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Is Snip&amp;Go really free?</summary>
+          <p>Yes. Snip&amp;Go is 100% free on the Mac App Store — no subscription and no account required.</p>
+        </details>
+        <details>
+          <summary>Are my screenshots uploaded to the cloud?</summary>
+          <p>No. Everything is processed locally on your Mac. There are no cloud uploads, no account and no tracking. Sensitive data can be hidden with smart blur or automatic redaction before you share.</p>
+        </details>
+        <details>
+          <summary>Which Macs are supported?</summary>
+          <p>Snip&amp;Go is a native macOS app for macOS 14 or later, on both Apple Silicon and Intel Macs.</p>
+        </details>
+        <details>
+          <summary>How does the AI handoff work?</summary>
+          <p>After capturing, send the image together with your prompt straight to Claude or ChatGPT in one click — no saving the file to your Desktop and dragging it into a chat window.</p>
+        </details>
+        <details>
+          <summary>How can I get support or send feedback?</summary>
+          <p>Email <a href="mailto:Intel@holorized.com">Intel@holorized.com</a> or reach out to <a href="https://x.com/Holorized" target="_blank" rel="noopener">@Holorized on X</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="wrap">
+      <div class="banner">
+        <img src="assets/icon.png" alt="Snip&amp;Go app icon" width="76" height="76" loading="lazy">
+        <h2>Get Snip&amp;Go for free.</h2>
+        <p>Capture, annotate, redact and share — natively on your Mac.</p>
+        <a class="btn btn-primary btn-lg" href="https://apps.apple.com/app/id6832381210" target="_blank" rel="noopener">Download Free on the Mac App Store</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28">Snip<span class="amp">&amp;</span>Go</a>
+    <div class="foot-links">
+      <a href="https://apps.apple.com/app/id6832381210" target="_blank" rel="noopener">Mac App Store</a>
+      <a href="https://x.com/Holorized" target="_blank" rel="noopener">@Holorized on X</a>
+      <a href="mailto:Intel@holorized.com">Intel@holorized.com</a>
+    </div>
+    <small>© 2026 Holorized. Snip&amp;Go v3.40.1 for macOS 14+. Apple, Mac, macOS, Mac App Store, AirDrop and Messages are trademarks of Apple Inc.</small>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button type="button" aria-label="Close preview">&times;</button>
+  <img src="" alt="">
+</div>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function select(i){
+    tabs.forEach(function(t,j){
+      var on=i===j, p=document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', on?'true':'false');
+      t.tabIndex=on?0:-1;
+      p.classList.toggle('active', on);
+      p.hidden=!on;
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click', function(){select(i)});
+    t.addEventListener('keydown', function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(d){e.preventDefault();var n=(i+d+tabs.length)%tabs.length;select(n);tabs[n].focus();}
+    });
+  });
+  var lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), last=null;
+  function open(el){last=el;lbImg.src=el.getAttribute('data-full');lbImg.alt=el.querySelector('img').alt;lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('button').focus();}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus();}
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.setAttribute('tabindex','0');el.setAttribute('role','button');
+    el.addEventListener('click', function(){open(el)});
+    el.addEventListener('keydown', function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el);}});
+  });
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+  var v=document.querySelector('.macwin video');
+  if(v && window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true;}
+})();
+</script>
+</body>
+</html>
