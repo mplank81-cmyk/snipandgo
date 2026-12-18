@@ -39,7 +39,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-img,video{max-width:100%;display:block}
+img,video{max-width:100%;height:auto;display:block}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
   radial-gradient(900px 500px at 15% -10%, rgba(111,227,207,.13), transparent 60%),
@@ -102,7 +102,7 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.03em;margin:0
 .panel.active{display:grid;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);cursor:zoom-in;background:#111}
-.shot img{width:100%;transition:transform .4s ease}
+.shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .4s ease}
 .shot:hover img{transform:scale(1.015)}
 .shot .zoom{position:absolute;right:12px;bottom:12px;background:rgba(10,11,15,.75);border:1px solid var(--line2);border-radius:8px;padding:5px 10px;font-size:12.5px;color:#dfe4ee;backdrop-filter:blur(6px)}
 .panel-copy{padding:8px 14px 8px 4px}
