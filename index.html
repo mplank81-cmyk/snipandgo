@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snip&amp;Go — Free macOS Screenshot, Annotation &amp; AI Handoff App</title>
-<meta name="description" content="Snip&amp;Go is a free, native macOS screenshot app: curved arrows, 5,000+ built-in icons, auto-redaction, scrolling capture, screen recording and 1-click handoff to Claude or ChatGPT. 100% local, no account, zero tracking.">
+<meta name="description" content="Snip&amp;Go is a free, native macOS screenshot app: combine multiple snips into one, 5,000+ built-in icons, auto-redaction, scrolling capture, screen recording and 1-click handoff to Claude or ChatGPT. 100% local, no account, zero tracking.">
+<meta name="author" content="Marcus Plank">
+<link rel="author" href="https://marcusplank.com/">
 <link rel="canonical" href="https://snipandgo.holorized.com/">
 <meta name="theme-color" content="#0a0b0f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Snip&amp;Go by Holorized">
 <meta property="og:title" content="Snip&amp;Go — Free macOS Screenshot, Annotation &amp; AI Handoff App">
-<meta property="og:description" content="Free native macOS screenshot &amp; annotation app: curved arrows, 5,000+ icons, auto-redaction and 1-click handoff to Claude or ChatGPT. 100% local, zero tracking.">
+<meta property="og:description" content="Free native macOS screenshot &amp; annotation app: combine multiple snips into one, 5,000+ icons, auto-redaction and 1-click handoff to Claude or ChatGPT. 100% local, zero tracking.">
 <meta property="og:url" content="https://snipandgo.holorized.com/">
 <meta property="og:image" content="https://snipandgo.holorized.com/assets/appstore_02-annotate.jpg">
 <meta property="og:image:width" content="1600">
@@ -19,12 +21,53 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Holorized">
 <meta name="twitter:title" content="Snip&amp;Go — Free macOS Screenshot, Annotation &amp; AI Handoff App">
-<meta name="twitter:description" content="Free native macOS screenshot &amp; annotation app: curved arrows, 5,000+ icons, auto-redaction and 1-click handoff to Claude or ChatGPT.">
+<meta name="twitter:description" content="Free native macOS screenshot &amp; annotation app: combine multiple snips into one, 5,000+ icons, auto-redaction and 1-click handoff to Claude or ChatGPT.">
 <meta name="twitter:image" content="https://snipandgo.holorized.com/assets/appstore_02-annotate.jpg">
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Snip&Go","operatingSystem":"macOS 14.0 or later","applicationCategory":"UtilitiesApplication","softwareVersion":"3.40.1","url":"https://snipandgo.holorized.com/","downloadUrl":"https://apps.apple.com/app/id6832381210","image":"https://snipandgo.holorized.com/assets/icon.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Holorized","url":"https://x.com/Holorized"}}
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Snip&Go",
+  "operatingSystem": "macOS 14.0 or later",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareVersion": "3.40.1",
+  "url": "https://snipandgo.holorized.com/",
+  "downloadUrl": "https://apps.apple.com/app/id6832381210",
+  "image": "https://snipandgo.holorized.com/assets/icon.png",
+  "description": "Free native macOS screenshot app: combine multiple snips into one, 5,000+ built-in icons, smart auto-redaction and 1-click handoff to Claude or ChatGPT.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://marcusplank.com/#marcus",
+    "name": "Marcus Plank",
+    "url": "https://marcusplank.com/",
+    "sameAs": [
+      "https://github.com/mplank81-cmyk",
+      "https://x.com/Marcus020781"
+    ]
+  },
+  "creator": {
+    "@type": "Person",
+    "@id": "https://marcusplank.com/#marcus",
+    "name": "Marcus Plank",
+    "url": "https://marcusplank.com/",
+    "sameAs": [
+      "https://github.com/mplank81-cmyk",
+      "https://x.com/Marcus020781"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Holorized",
+    "url": "https://holorized.com/"
+  }
+}
 </script>
 <style>
 :root{
@@ -54,7 +97,7 @@ img,video{max-width:100%;height:auto;display:block}
 .brand .amp{color:var(--mint)}
 .nav-links{display:flex;gap:28px;color:var(--muted);font-size:15px}
 .nav-links a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;font-weight:600;font-size:15px;padding:10px 18px;transition:transform .15s ease, box-shadow .2s ease, background .2s ease;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;font-weight:600;font-size:15px;padding:10px 18px;transition:transform .15s ease, box-shadow .2s ease, background .2s ease;white-space:nowrap;max-width:100%}
 .btn-primary{background:linear-gradient(180deg,#7fe9d6,#4fd0ba);color:#05201b;box-shadow:0 8px 28px rgba(79,208,186,.28), inset 0 1px 0 rgba(255,255,255,.5)}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 34px rgba(79,208,186,.4), inset 0 1px 0 rgba(255,255,255,.5)}
 .btn-ghost{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.03)}
@@ -64,8 +107,10 @@ img,video{max-width:100%;height:auto;display:block}
 
 /* Hero */
 .hero{padding:84px 0 40px;text-align:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--muted);font-size:13.5px;margin-bottom:26px}
+.eyebrow{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;max-width:100%;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--muted);font-size:13.5px;margin-bottom:26px}
 .eyebrow b{color:var(--mint);font-weight:600}
+.eyebrow a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.28)}
+.eyebrow a:hover{color:var(--mint);text-decoration-color:var(--mint)}
 h1{font-size:clamp(38px,6.2vw,72px);line-height:1.04;letter-spacing:-.035em;margin:0 auto 22px;max-width:900px;font-weight:700}
 .grad{background:linear-gradient(90deg,#8ff0dd 0%,#6cc6ff 55%,#a99bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{font-size:clamp(17px,1.6vw,21px);color:var(--muted);max-width:760px;margin:0 auto 34px}
@@ -161,6 +206,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 .foot-links{display:flex;gap:22px;flex-wrap:wrap}
 .foot-links a:hover{color:var(--text)}
 .foot small{display:block;width:100%;color:var(--dim);margin-top:6px}
+.foot small a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.foot small a:hover{color:var(--text)}
 
 /* Lightbox */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(5,6,9,.92);display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out;backdrop-filter:blur(8px)}
@@ -180,6 +227,9 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
   .usps{grid-template-columns:1fr}
   .macbar span{display:none}
   .stage{margin-top:40px}
+  .cta-row{flex-direction:column;align-items:stretch}
+  .cta-row .btn-lg,.banner .btn-lg{width:100%;padding:14px 12px;font-size:15px}
+  .banner{padding:44px 16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -202,9 +252,9 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow"><b>Free on the Mac App Store</b> · Native macOS app by Holorized</div>
+      <div class="eyebrow"><b>Free on the Mac App Store</b> · Native macOS app by <a href="https://marcusplank.com/" rel="author noopener" target="_blank">Marcus Plank</a> · <a href="https://holorized.com/" target="_blank" rel="noopener">Holorized</a></div>
       <h1>Screenshots on Mac, <span class="grad">without a price tag — free for you.</span></h1>
-      <p class="sub">Capture, annotate and share in one smooth workflow. Curved arrows, 5,000+ built-in icons, smart auto-redaction and 1-click handoff to Claude or ChatGPT — all 100% local on your Mac.</p>
+      <p class="sub">Capture, annotate and share in one smooth workflow. Combine multiple snips into one, 5,000+ built-in icons, smart auto-redaction and 1-click handoff to Claude or ChatGPT — all 100% local on your Mac.</p>
       <div class="cta-row">
         <a class="btn btn-primary btn-lg" href="https://apps.apple.com/app/id6832381210" target="_blank" rel="noopener">
           <svg class="apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.73c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.13zM13.8 5.1c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 1.99-1.09 3.17 1.15.09 2.32-.58 3.04-1.44z"/></svg>
@@ -318,7 +368,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       </div>
 
       <div class="usps">
-        <div class="usp"><div class="ic" aria-hidden="true">🎯</div><h3>5,000+ built-in icons</h3><p>Curved arrows, smart shapes, sticky notes and a huge icon library — ready the moment you capture.</p></div>
+        <div class="usp"><div class="ic" aria-hidden="true">🧩</div><h3>Combine multiple snips</h3><p>Merge several captures into one image, then annotate with 5,000+ built-in icons, sticky notes and smart shapes.</p></div>
         <div class="usp"><div class="ic" aria-hidden="true">✨</div><h3>1-click AI handoff</h3><p>Send screenshots directly to Claude or ChatGPT. No Desktop clutter, no drag-and-drop.</p></div>
         <div class="usp"><div class="ic" aria-hidden="true">🔒</div><h3>100% local privacy</h3><p>Smart blur and auto-redaction. Zero cloud uploads, zero accounts, zero tracking.</p></div>
       </div>
@@ -339,7 +389,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
           </thead>
           <tbody>
             <tr><td>Price</td><td class="hl yes">Free</td><td class="yes">Free (included with macOS)</td><td>Paid license or subscription</td></tr>
-            <tr><td>Curved arrows &amp; 5,000+ built-in icons</td><td class="hl yes">✓ Yes</td><td class="no">— Basic Markup only</td><td>Varies by app</td></tr>
+            <tr><td>Combine multiple snips &amp; 5,000+ built-in icons</td><td class="hl yes">✓ Yes</td><td class="no">— Basic Markup only</td><td>Varies by app</td></tr>
             <tr><td>1-click Claude / ChatGPT handoff</td><td class="hl yes">✓ Yes</td><td class="no">— No</td><td>Varies by app</td></tr>
             <tr><td>Auto-redaction of sensitive data</td><td class="hl yes">✓ Yes</td><td class="no">— No</td><td>Varies by app</td></tr>
             <tr><td>Scrolling capture &amp; video trim</td><td class="hl yes">✓ Yes</td><td class="part">Partial — video trim only, no scrolling capture</td><td>Varies by app</td></tr>
@@ -375,6 +425,10 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
           <p>After capturing, send the image together with your prompt straight to Claude or ChatGPT in one click — no saving the file to your Desktop and dragging it into a chat window.</p>
         </details>
         <details>
+          <summary>Who created Snip&amp;Go?</summary>
+          <p>Snip&amp;Go was created by <a href="https://marcusplank.com/" rel="author noopener" target="_blank">Marcus Plank</a> and is published by <a href="https://holorized.com/" target="_blank" rel="noopener">Holorized</a>.</p>
+        </details>
+        <details>
           <summary>How can I get support or send feedback?</summary>
           <p>Email <a href="mailto:Intel@holorized.com">Intel@holorized.com</a> or reach out to <a href="https://x.com/Holorized" target="_blank" rel="noopener">@Holorized on X</a>.</p>
         </details>
@@ -399,10 +453,12 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28">Snip<span class="amp">&amp;</span>Go</a>
     <div class="foot-links">
       <a href="https://apps.apple.com/app/id6832381210" target="_blank" rel="noopener">Mac App Store</a>
+      <a href="https://marcusplank.com/" rel="author noopener" target="_blank">Marcus Plank</a>
+      <a href="https://holorized.com/" target="_blank" rel="noopener">Holorized</a>
       <a href="https://x.com/Holorized" target="_blank" rel="noopener">@Holorized on X</a>
       <a href="mailto:Intel@holorized.com">Intel@holorized.com</a>
     </div>
-    <small>© 2026 Holorized. Snip&amp;Go v3.40.1 for macOS 14+. Apple, Mac, macOS, Mac App Store, AirDrop and Messages are trademarks of Apple Inc.</small>
+    <small>Created by <a href="https://marcusplank.com/" rel="author noopener" target="_blank">Marcus Plank</a> · Published by <a href="https://holorized.com/" target="_blank" rel="noopener">Holorized</a>. © 2026 Holorized. Snip&amp;Go v3.40.1 for macOS 14+. Apple, Mac, macOS, Mac App Store, AirDrop and Messages are trademarks of Apple Inc.</small>
   </div>
 </footer>
 
